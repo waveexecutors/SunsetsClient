@@ -1,0 +1,11 @@
+[
+  {
+    "modid": "sunsetsclient",
+    "name": "Sunsets Client",
+    "description": "Customizable Forge 1.8.9 PvP client-side mod",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "authorList": ["Sunsets"],
+    "dependencies": []
+  }
+]
