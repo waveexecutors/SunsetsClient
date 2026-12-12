@@ -21,7 +21,7 @@ public class HudRenderer {
  }
  private void drawServer(Minecraft mc,ServerData d){String address=d.serverIP==null?"":d.serverIP;String b64=d.getBase64EncodedIconData();if(b64!=null&&!b64.equals(lastIcon))try{BufferedImage im=ImageIO.read(new ByteArrayInputStream(Base64.getDecoder().decode(b64)));if(im!=null){icon=new DynamicTexture(im);lastIcon=b64;}}catch(Exception ex){icon=null;}
   int x=8,y=29,w=Math.min(285,mc.fontRendererObj.getStringWidth(address)+56);Gui.drawRect(x+7,y,x+w-7,y+38,0xB8121A2A);Gui.drawRect(x,y+7,x+w,y+31,0xB8121A2A);
-  if(icon!=null){mc.getTextureManager().bindTexture(icon.getDynamicTextureLocation());GlStateManager.color(1,1,1,1);Gui.drawModalRectWithCustomSizedTexture(x+7,y+7,0,0,24,24,24,24);}else{Gui.drawRect(x+7,y+7,x+31,y+31,0xFF30415E);mc.fontRendererObj.drawString("S",x+16,y+15,0xFFFFFF);}
+  if(icon!=null){mc.getTextureManager().bindTexture(mc.getTextureManager().getDynamicTextureLocation("sunsets_server_icon",icon));GlStateManager.color(1,1,1,1);Gui.drawModalRectWithCustomSizedTexture(x+7,y+7,0,0,24,24,24,24);}else{Gui.drawRect(x+7,y+7,x+31,y+31,0xFF30415E);mc.fontRendererObj.drawString("S",x+16,y+15,0xFFFFFF);}
   mc.fontRendererObj.drawStringWithShadow(d.serverName==null?"SERVER":d.serverName,x+38,y+7,0xFFFFFF);mc.fontRendererObj.drawStringWithShadow(address,x+38,y+21,0xFFB9C7D9);
  }
 }
